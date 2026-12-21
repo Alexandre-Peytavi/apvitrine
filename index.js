@@ -1,6 +1,23 @@
 (() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Navigation sans # dans l'URL
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            const id = link.getAttribute('href');
+            const target = document.querySelector(id);
+
+            if (!target) return;
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: reduced ? 'auto' : 'smooth',
+                block: 'start'
+            });
+        });
+    });
+    
     // Menu mobile
     const burger = document.getElementById('burger');
     const nav = document.getElementById('nav-mobile');
