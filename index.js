@@ -1,25 +1,32 @@
 
 (() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
 
     // Navigation sans # dans l'URL
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function (e) {
-            const id = this.getAttribute('href').substring(1);
-            const target = document.getElementById(id);
+    document.addEventListener('click', e => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
 
-            if (!target) return;
+        const id = link.getAttribute('href').substring(1);
+        const target = document.getElementById(id);
 
-            e.preventDefault();
+        if (!target) return;
 
-            target.scrollIntoView({
-                behavior: reduced ? 'auto' : 'smooth',
-                block: 'start'
-            });
+        e.preventDefault();
 
-            history.replaceState(null, '', window.location.pathname);
+        history.replaceState(
+            null,
+            '',
+            window.location.pathname + window.location.search
+        );
+
+        target.scrollIntoView({
+            behavior: reduced ? 'auto' : 'smooth',
+            block: 'start'
         });
-    });
+    }, true);
 
     // Menu mobile
     const burger = document.getElementById('burger');
@@ -90,7 +97,7 @@
     const FORM_ID = 'xzegrgyr';
     const FORM_ENDPOINT = 'https://formspree.io/f/' + FORM_ID;
 
-    if (FORM_ID) form.action = FORM_ENDPOINT;
+    form.action = FORM_ENDPOINT;
 
     const BESOINS = [
         "Plaque d'avis Google",
@@ -128,7 +135,6 @@
 
         const f = form.elements;
 
-        // Anti-spam
         if (f._gotcha.value || Date.now() - loadedAt < MIN_FILL_MS) return;
 
         if (Date.now() - lastSent < COOLDOWN_MS) {
@@ -164,12 +170,9 @@
 
         const btn = document.getElementById('send');
         btn.disabled = true;
-
         show('Envoi en cours…');
 
         try {
-            if (!FORM_ID) throw new Error('config');
-
             const r = await fetch(FORM_ENDPOINT, {
                 method: 'POST',
                 headers: {
@@ -198,16 +201,10 @@
             );
 
         } catch (err) {
-            console.error('Formulaire APVitrine :', err.message, err.status || '');
-
-            const why = err.message === 'config'
-                ? 'ID Formspree non renseigné dans index.js'
-                : err.message === 'http'
-                    ? 'Formspree a répondu ' + err.status
-                    : 'requête bloquée ou réseau (voir la console, F12)';
+            console.error('Formulaire APVitrine :', err);
 
             show(
-                "L'envoi a échoué (" + why + "). Vous pouvez réessayer ou écrire à apvitrine.pro@gmail.com.",
+                "L'envoi a échoué. Vous pouvez réessayer ou écrire à apvitrine.pro@gmail.com.",
                 'error'
             );
 
