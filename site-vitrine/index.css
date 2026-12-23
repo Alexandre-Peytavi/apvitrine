@@ -760,3 +760,10 @@ footer a:hover { color: var(--blanc); }
 .nouveaute-btn { color: var(--bois-light) !important; }
 .nouveaute-btn:hover { color: var(--blanc) !important; }
  
+/* Apparition au défilement */
+.reveal.pending { opacity: 0; translate: 0 24px; transition: opacity .6s ease, translate .6s ease, transform .2s, box-shadow .2s; }
+.reveal.pending.in { opacity: 1; translate: 0 0; }
+
+/* Retour en haut */
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 180; width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--rouge); color: var(--blanc); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.to-top.show { opacity: 1; visibility: visible; }

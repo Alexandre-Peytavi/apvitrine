@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="index.css">
 <meta name="color-scheme" content="only light">
+<button type="button" class="to-top" id="to-top" aria-label="Revenir en haut"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="index.js" defer></script>
 <style>
 #accueil{background:radial-gradient(circle at 50% 30%,#4f7396,var(--noir) 75%)}
 .visuel{display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--bois)}
@@ -32,9 +34,4 @@ Que vous soyez amateur averti ou simplement curieux, poussez la porte : la cave 
 <div class="divider"></div>
 <section id="contact" class="scroll-offset"><div class="section-inner"><div class="contact-map-grid"><div class="contact-info-col"><h2 class="section-title">Contact</h2><div class="contact-item"><i class="fa-solid fa-at"></i><div><div class="label">Email</div><a href="mailto:lacavedulavoir@gmail.com">lacavedulavoir@gmail.com</a></div></div><div class="contact-item"><i class="fa-solid fa-phone"></i><div><div class="label">Téléphone</div><a href="tel:0261910000">02 61 91 00 00</a></div></div><div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><div class="label">Adresse</div><a href="https://maps.google.com/maps?q=Roquefort-sur-Soulzon">4 rue du Lavoir<br>12250 Roquefort-sur-Soulzon</a></div></div></div><div class="map-wrapper"><iframe src="https://maps.google.com/maps?q=Roquefort-sur-Soulzon&z=14&output=embed" title="Carte de Roquefort-sur-Soulzon" loading="lazy"></iframe></div></div></div></section>
 <footer><p>© 2026 La Cave du Lavoir, site fictif. Développé par <a class="footer-link" href="https://apvitrine.fr">AP Vitrine</a></p></footer>
-<script>
-const b=document.getElementById('burger'),m=document.getElementById('nav-mobile');
-const t=()=>{b.classList.toggle('open');m.classList.toggle('open')};
-b.onclick=t;m.querySelectorAll('a').forEach(a=>a.onclick=t);
-document.getElementById('form').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('retour').textContent='Démo : aucun message n’est envoyé.'};
-</script></body></html>
+</body></html>
