@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0;url=https://search.google.com/local/writereview?placeid=ChIJv-re6OGouhIRiW7Fo-LILU4">
-    <script>
-        location.replace("https://search.google.com/local/writereview?placeid=ChIJv-re6OGouhIRiW7Fo-LILU4");
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo plaque avis</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:30px}
+#s span{font-size:48px;color:#ccc;cursor:pointer}
+textarea{width:90%;max-width:400px;height:90px}
+button{display:block;margin:15px auto;padding:12px 30px}
+</style>
 </head>
-<body></body>
+<body>
+<p><b>DÉMO : aucun avis n'est publié</b></p>
+<h2>Votre commerce</h2>
+<div id="s"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<textarea placeholder="Partagez votre expérience"></textarea>
+<button onclick="document.getElementById('m').textContent='Merci ! Avec votre plaque, vos clients arrivent sur votre vraie page Google.'">Tester</button>
+<p id="m"></p>
+<script>
+const e=document.querySelectorAll('#s span');
+e.forEach((x,i)=>x.onclick=()=>e.forEach((y,j)=>y.style.color=j<=i?'#fbbc04':'#ccc'));
+</script>
+</body>
 </html>
